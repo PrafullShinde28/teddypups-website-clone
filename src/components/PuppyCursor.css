@@ -1,0 +1,83 @@
+/* Custom paw cursor and walking trail overlay */
+
+.puppy-cursor-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 99999;
+  overflow: hidden;
+}
+
+/* Main following paw cursor */
+.puppy-cursor-main {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  pointer-events: none;
+  will-change: transform;
+  transform-origin: 9px 6px;
+  user-select: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+.puppy-cursor-main.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.puppy-cursor-main .paw-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  filter: drop-shadow(0 2px 4px rgba(42, 23, 14, 0.16));
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.puppy-cursor-main.is-hovering .paw-svg {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+.puppy-cursor-main.is-pressed .paw-svg {
+  transform: scale(0.88) rotate(-14deg);
+}
+
+/* Walking paw trail elements */
+.puppy-trail-item {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  will-change: transform, opacity;
+  transform-origin: 12px 12px;
+  user-select: none;
+}
+
+.puppy-trail-item svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  opacity: 0.85;
+}
+
+/* Hide the native cursor only on fine-pointer desktops when motion is allowed. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  body.has-custom-cursor,
+  body.has-custom-cursor * {
+    cursor: none !important;
+  }
+
+  body.has-custom-cursor input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="range"]),
+  body.has-custom-cursor textarea,
+  body.has-custom-cursor [contenteditable="true"] {
+    cursor: text !important;
+  }
+}
